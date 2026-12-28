@@ -1,0 +1,170 @@
+<UserControl x:Class="cysirt.kraken.ui.CyPageCollection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:cysirt.kraken.ui">
+
+    <UserControl.Resources>
+        <Style x:Key="CyFilterButton" TargetType="RadioButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+            <Setter Property="GroupName" Value="LogFilter" />
+            <Setter Property="Margin" Value="4,0,0,0" />
+            <Setter Property="Padding" Value="12,4" />
+        </Style>
+
+        <Style x:Key="CyResultBar" TargetType="Border" BasedOn="{StaticResource CyInfoBar}">
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ResultSeverity}" Value="Warning">
+                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ResultSeverity}" Value="Error">
+                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ResultSeverity}" Value="Cancelled">
+                    <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBackgroundBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CyResultGlyph" TargetType="TextBlock" BasedOn="{StaticResource CyGlyph}">
+            <Setter Property="Text" Value="&#xE930;" />
+            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ResultSeverity}" Value="Warning">
+                    <Setter Property="Text" Value="&#xE7BA;" />
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ResultSeverity}" Value="Error">
+                    <Setter Property="Text" Value="&#xEA39;" />
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ResultSeverity}" Value="Cancelled">
+                    <Setter Property="Text" Value="&#xE946;" />
+                    <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CyLogGlyph" TargetType="TextBlock" BasedOn="{StaticResource CyGlyph}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Level}" Value="Warning">
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Level}" Value="Error">
+                    <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Level}" Value="Debug">
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="36,24,36,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource CyPageTitle}" Text="Collection" />
+
+        <Border Grid.Row="1" Style="{StaticResource CyCard}" Margin="0,0,0,16">
+            <StackPanel Margin="16,12">
+                <Grid MinHeight="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <local:CyProgressRing Margin="0,0,16,0" VerticalAlignment="Center"
+                                          Visibility="{Binding IsRunning, Converter={StaticResource CyVisibility}}" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding StatusTitle}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CyDescription}" Text="{Binding StatusDetail}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="Cancel" Command="{Binding CancelCommand}" VerticalAlignment="Center"
+                            Visibility="{Binding IsRunning, Converter={StaticResource CyVisibility}}" />
+                </Grid>
+                <ProgressBar Value="{Binding Progress, Mode=OneWay}" IsIndeterminate="{Binding IsProgressIndeterminate, Mode=OneWay}" Margin="0,12,0,4"
+                             Visibility="{Binding IsRunning, Converter={StaticResource CyVisibility}}" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CyResultBar}" Visibility="{Binding ResultText, Converter={StaticResource CyVisibility}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource CyResultGlyph}" FontSize="16" VerticalAlignment="Top" Margin="0,2,12,0" />
+                <TextBlock Grid.Column="1" Text="{Binding ResultText}" TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="1,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Log" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <RadioButton Grid.Column="1" Style="{StaticResource CyFilterButton}" Content="All"
+                         IsChecked="{Binding LogFilter, Converter={StaticResource CyEnum}, ConverterParameter=All}" />
+            <RadioButton Grid.Column="2" Style="{StaticResource CyFilterButton}" Content="Warnings and errors"
+                         IsChecked="{Binding LogFilter, Converter={StaticResource CyEnum}, ConverterParameter=Warnings}" />
+            <RadioButton Grid.Column="3" Style="{StaticResource CyFilterButton}" Content="Errors"
+                         IsChecked="{Binding LogFilter, Converter={StaticResource CyEnum}, ConverterParameter=Errors}" />
+        </Grid>
+
+        <Border Grid.Row="4" Style="{StaticResource CyCard}" Margin="0">
+            <Grid>
+                <ListBox x:Name="Log" ItemsSource="{Binding LogView}" SelectionMode="Extended" BorderThickness="0" Background="Transparent"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnLogSelectionChanged"
+                         PreviewKeyDown="OnLogKeyDown" AutomationProperties.Name="Log">
+                    <ListBox.CommandBindings>
+                        <CommandBinding Command="ApplicationCommands.Copy" Executed="OnCopyLog" />
+                    </ListBox.CommandBindings>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                            <Setter Property="Padding" Value="12,3" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Command="ApplicationCommands.Copy" Header="Copy" />
+                            <MenuItem Command="ApplicationCommands.SelectAll" Header="Select all" />
+                        </ContextMenu>
+                    </ListBox.ContextMenu>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:CyLogEntry}">
+                            <Grid TextElement.FontFamily="Cascadia Mono, Consolas" TextElement.FontSize="12" TextElement.FontWeight="Normal">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Time}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="0,0,10,0" />
+                                <TextBlock Grid.Column="1" Style="{StaticResource CyLogGlyph}" Text="{Binding Glyph}" VerticalAlignment="Top"
+                                           Margin="0,1,10,0" />
+                                <TextBlock Grid.Column="2" TextWrapping="Wrap">
+                                    <Run Text="{Binding Scope, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Run Text="{Binding Message, Mode=OneWay}" />
+                                </TextBlock>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Style="{StaticResource CyDescription}" Text="The log of the collection appears here."
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="{Binding LogEntries.Count, Converter={StaticResource CyVisibility}, ConverterParameter=Invert}" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,143 @@
+<UserControl x:Class="cysirt.kraken.ui.CyPageOutput"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="36,24,36,32" MaxWidth="1000"
+                    IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}">
+
+            <TextBlock Style="{StaticResource CyPageTitle}" Text="Output" />
+
+            <Border Style="{StaticResource CyCard}">
+                <StackPanel>
+                    <Grid MinHeight="48" Margin="16,8,16,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource CyGlyph}" Text="&#xE8B7;" Margin="0,0,16,0" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Output folder" />
+                            <TextBlock Style="{StaticResource CyDescription}" Text="Created if it doesn't exist, must be writable. By default next to kraken, for example on its USB stick." />
+                        </StackPanel>
+                    </Grid>
+                    <Border Style="{StaticResource CyCardRow}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding OutputFolder, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
+                                         AutomationProperties.Name="Output folder" />
+                                <Button Grid.Column="1" Content="Browse" Command="{Binding BrowseOutputFolderCommand}" Margin="8,0,0,0" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource CyError}" Text="{Binding OutputFolderError}"
+                                       Visibility="{Binding OutputFolderError, Converter={StaticResource CyVisibility}}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CyCard}">
+                <StackPanel>
+                    <Grid MinHeight="48" Margin="16,8,16,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource CyGlyph}" Text="&#xE7B8;" Margin="0,0,16,0" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Format" />
+                            <TextBlock Style="{StaticResource CyDescription}" Text="Several at once, for example the database for the analysis and JSON for the archive" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Style="{StaticResource CyCardRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="SQLite database" />
+                                <TextBlock Style="{StaticResource CyDescription}" Text="All data sets in kraken.sqlite, each file only once" />
+                            </StackPanel>
+                            <CheckBox Grid.Column="1" Style="{StaticResource CyToggleSwitch}" IsChecked="{Binding Sqlite}"
+                                      AutomationProperties.Name="SQLite database" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource CyCardRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="JSON" />
+                                <TextBlock Style="{StaticResource CyDescription}" Text="All data sets in kraken.json, or one file per data set" />
+                            </StackPanel>
+                            <ComboBox Grid.Column="1" SelectedIndex="{Binding JsonIndex}" MinWidth="190" VerticalAlignment="Center"
+                                      AutomationProperties.Name="JSON">
+                                <ComboBoxItem Content="Off" />
+                                <ComboBoxItem Content="One file" />
+                                <ComboBoxItem Content="One file per data set" />
+                            </ComboBox>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource CyCardRow}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Compress" />
+                                    <TextBlock Style="{StaticResource CyDescription}" Text="Each file in its own ZIP file" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource CyToggleSwitch}" IsChecked="{Binding Compressed}"
+                                          AutomationProperties.Name="Compress" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource CyError}" Text="{Binding FormatError}"
+                                       Visibility="{Binding FormatError, Converter={StaticResource CyVisibility}}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CyCard}">
+                <StackPanel>
+                    <Grid MinHeight="48" Margin="16,8,16,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource CyGlyph}" Text="&#xE8A5;" Margin="0,0,16,0" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Log file" />
+                            <TextBlock Style="{StaticResource CyDescription}" Text="Documents the collection with its settings, entries are added to an existing file" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="2" Style="{StaticResource CyToggleSwitch}" IsChecked="{Binding LogFileEnabled}"
+                                  AutomationProperties.Name="Log file" />
+                    </Grid>
+                    <Border Style="{StaticResource CyCardRow}" Visibility="{Binding LogFileEnabled, Converter={StaticResource CyVisibility}}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Text="{Binding LogFile, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
+                                         AutomationProperties.Name="Log file path" />
+                                <Button Grid.Column="1" Content="Browse" Command="{Binding BrowseLogFileCommand}" Margin="8,0,0,0" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource CyError}" Text="{Binding LogFileError}"
+                                       Visibility="{Binding LogFileError, Converter={StaticResource CyVisibility}}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

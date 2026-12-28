@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <Platforms>x86;x64</Platforms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Copyright>Copyright 2026 cysirt.com</Copyright>
+    <!-- Version of the release, written by release.cs of cysirt.kraken.build -->
+    <Version>1.0.0</Version>
+    <ApplicationIcon>res\cysirt-icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PackageProjectUrl>https://cysirt.com</PackageProjectUrl>
+    <!-- One file like the console, but not trimmed: WPF does not support trimming -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- Not precompiled: smaller, compiled at start instead -->
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <NuGetAuditMode>direct</NuGetAuditMode>
+    <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Comes with ERZHelpers of the core (shadow copies, not used): one native library less to extract at start -->
+    <PackageReference Include="WmiLight" Version="7.2.0" ExcludeAssets="native" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only App.xaml is the application definition by default -->
+    <Page Remove="CyApplication.xaml" />
+    <ApplicationDefinition Include="CyApplication.xaml" />
+    <Resource Include="res\cysirt-icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pass configuration and platform explicitly, otherwise builds outside of a solution (e.g. publish with a publish profile) build the references as Debug|AnyCPU -->
+    <ProjectReference Include="..\cysirt.foundation\cysirt.foundation.csproj" SetConfiguration="Configuration=$(Configuration)" SetPlatform="Platform=$(Platform)" />
+    <ProjectReference Include="..\cysirt.kraken.core\cysirt.kraken.core.csproj" SetConfiguration="Configuration=$(Configuration)" SetPlatform="Platform=$(Platform)" />
+  </ItemGroup>
+
+</Project>
