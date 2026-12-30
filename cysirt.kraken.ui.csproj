@@ -8,6 +8,7 @@
     <UseWPF>true</UseWPF>
     <Platforms>x86;x64</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
+    <Company>CYSIRT</Company>
     <Copyright>Copyright 2026 cysirt.com</Copyright>
     <!-- Version of the release, written by release.cs of cysirt.kraken.build -->
     <Version>1.0.0</Version>
