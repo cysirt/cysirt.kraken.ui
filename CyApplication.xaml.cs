@@ -45,7 +45,7 @@ namespace cysirt.kraken.ui
         private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             CyLog.Error($"Unexpected error (reason: \"{e.Exception.ToMessage()}\")");
-            MessageBox.Show(MainWindow, $"An unexpected error occurred: {e.Exception.ToMessage()}", "kraken", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(MainWindow, $"An unexpected error occurred: {e.Exception.ToMessage()}", "CYSIRT Kraken", MessageBoxButton.OK, MessageBoxImage.Error);
 
             e.Handled = true;
         }

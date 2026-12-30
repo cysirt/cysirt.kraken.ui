@@ -18,7 +18,7 @@
                         <TextBlock Style="{StaticResource CyGlyph}" Text="&#xE8B7;" Margin="0,0,16,0" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock Text="Output folder" />
-                            <TextBlock Style="{StaticResource CyDescription}" Text="Created if it doesn't exist, must be writable. By default next to kraken, for example on its USB stick." />
+                            <TextBlock Style="{StaticResource CyDescription}" Text="Created if it doesn't exist, must be writable. By default next to CYSIRT Kraken, for example on its USB stick." />
                         </StackPanel>
                     </Grid>
                     <Border Style="{StaticResource CyCardRow}">

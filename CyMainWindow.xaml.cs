@@ -33,7 +33,7 @@ namespace cysirt.kraken.ui
                 e.Cancel = true;
 
                 if (!_closeAfterCollection &&
-                    MessageBox.Show(this, "A collection is running. Cancel it, remove the collected data and close kraken?", "kraken",
+                    MessageBox.Show(this, "A collection is running. Cancel it, remove the collected data and close CYSIRT Kraken?", "CYSIRT Kraken",
                         MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
                 {
                     _closeAfterCollection = true;

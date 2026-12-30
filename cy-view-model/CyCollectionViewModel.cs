@@ -176,7 +176,7 @@ namespace cysirt.kraken.ui
                     }
                 }
 
-                CyLog.Notice($"kraken {CyApplication.Version}");
+                CyLog.Notice($"CYSIRT Kraken {CyApplication.Version}");
                 CyLog.Information($"Settings as command line: {commandLine}");
 
                 _cancellation = new CancellationTokenSource();

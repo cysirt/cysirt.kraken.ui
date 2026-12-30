@@ -1,6 +1,6 @@
 # cysirt.kraken.ui
 
-Graphical Windows forensic data collector. This edition of cysirt kraken configures and runs live response and triage collections for digital forensics and incident response (DFIR) in a window, without installation and without the command line.
+Windows forensic data collector with a user interface. The UI edition of CYSIRT Kraken configures and runs live response and triage collections for digital forensics and incident response (DFIR) in a window, without installation and without the command line.
 
 ## Download
 
@@ -12,7 +12,7 @@ Get the executable from the [latest release](https://github.com/cysirt/cysirt.kr
 - **Settings per data set:** time period, file data (hashes, entropy, version information, PE header data, Authenticode signature) and further arguments
 - **Live progress:** current data set and log with filters for warnings and errors; cancelling stops within seconds and removes the collected data
 - **Output:** SQLite database, one JSON file or one JSON file per data set, optionally compressed
-- **Administrator rights:** data sets that need them are marked, and kraken offers to restart as administrator
+- **Administrator rights:** data sets that need them are marked, and CYSIRT Kraken offers to restart as administrator
 - **Repeatable:** copies the matching console command to run the same collection on other systems
 
 ## Requirements

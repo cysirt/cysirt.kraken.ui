@@ -173,7 +173,7 @@ namespace cysirt.kraken.ui
             }
             catch (Exception e)
             {
-                MessageBox.Show($"kraken can't be restarted as administrator: {e.ToMessage()}", "kraken", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"CYSIRT Kraken can't be restarted as administrator: {e.ToMessage()}", "CYSIRT Kraken", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
