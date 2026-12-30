@@ -12,7 +12,7 @@
     <Product>CYSIRT Kraken</Product>
     <Copyright>Copyright 2026 cysirt.com</Copyright>
     <!-- Version of the release, written by release.cs of cysirt.kraken.build -->
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>res\cysirt-icon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <PackageProjectUrl>https://cysirt.com</PackageProjectUrl>
