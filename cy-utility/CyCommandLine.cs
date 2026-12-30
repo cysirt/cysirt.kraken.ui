@@ -105,7 +105,7 @@ namespace cysirt.kraken.ui
 
             if (settings.LogLevels != DefaultLogLevels)
             {
-                arguments.Add("--log");
+                arguments.Add("--log-level");
                 arguments.AddRange(LogLevelNames.Where(item => (settings.LogLevels & item.Level) != 0).Select(item => item.Name));
             }
 
