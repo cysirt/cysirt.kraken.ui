@@ -8,7 +8,7 @@ Get the executable from the [latest release](https://github.com/cysirt/cysirt.kr
 
 ## Features
 
-- **14 data sets:** TCP connections, UDP endpoints, processes, DNS cache, services, drivers, user accounts, auto-start entries, Application Compatibility Cache (ShimCache), AmCache, Prefetch, browser history, Windows Event Log (including Sysmon) and NTFS USN journal
+- **19 data sets:** TCP connections, UDP endpoints, processes, DNS cache, network configuration, logon sessions, services, drivers, user accounts, security configuration, USB devices, auto-start entries, Application Compatibility Cache (ShimCache), AmCache, Prefetch, user activity, browser history, Windows Event Log (including Sysmon) and NTFS USN journal
 - **Settings per data set:** time period, file data (hashes, entropy, version information, PE header data, Authenticode signature) and further arguments
 - **Live progress:** current data set and log with filters for warnings and errors; cancelling stops within seconds and removes the collected data
 - **Output:** SQLite database, one JSON file or one JSON file per data set, optionally compressed

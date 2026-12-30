@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Windows.Input;
 
 using cysirt.kraken.core;
@@ -33,14 +33,16 @@ namespace cysirt.kraken.ui
                     {
                         Arguments = [ResolveHosts()]
                     },
-                    new(CollectOption.Process, "--process", "", "Processes", "Running processes and their modules")
+                    new(CollectOption.Process, "--process", "", "Processes", "Running processes, their command lines and modules")
                     {
                         FileObjectsDescription = FileData + "the executables and modules"
                     },
                     new(CollectOption.DnsCache, "--dns-cache", "", "DNS cache", "Recently resolved host names")
                     {
                         Badge = Administrator
-                    }
+                    },
+                    new(CollectOption.NetworkConfiguration, "--network-configuration", "", "Network configuration", "Adapters, routes, neighbors, hosts file, proxies, shares"),
+                    new(CollectOption.LogonSession, "--logon-session", "", "Logon sessions", "Who is logged on, since when and how")
                 ]),
                 new("System",
                 [
@@ -53,7 +55,9 @@ namespace cysirt.kraken.ui
                         FileObjectsDescription = FileData + "the driver files"
                     },
                     new(CollectOption.UserAccount, "--user-account", "", "User accounts", "Local accounts and their groups"),
-                    new(CollectOption.AutoStart, "--auto-start", "", "Auto-start entries", "Run keys, Winlogon, startup folders, scheduled tasks")
+                    new(CollectOption.SecurityConfiguration, "--security-configuration", "", "Security configuration", "Microsoft Defender with its exclusions, firewall rules"),
+                    new(CollectOption.UsbDevice, "--usb-device", "", "USB devices", "Devices with their first and last connection"),
+                    new(CollectOption.AutoStart, "--auto-start", "", "Auto-start entries", "Run keys, startup folders, scheduled tasks, browser extensions")
                     {
                         FileObjectsDescription = FileData + "the started programs"
                     }
@@ -78,6 +82,10 @@ namespace cysirt.kraken.ui
                 ]),
                 new("Activity",
                 [
+                    new(CollectOption.UserActivity, "--user-activity", "", "User activity", "Started programs, recent files, PowerShell history")
+                    {
+                        FileObjectsDescription = FileData + "the programs and opened files"
+                    },
                     new(CollectOption.BrowserHistory, "--browser-history", "", "Browser history", "Visits and downloads of Chromium-based browsers and Firefox")
                     {
                         FileObjectsDescription = FileData + "the downloaded files",
