@@ -17,7 +17,7 @@ Get the executable from the [latest release](https://github.com/cysirt/cysirt.kr
 
 ## Requirements
 
-64-bit Windows 10 or Windows 11 (x64 executable) or 32-bit Windows 10 (x86 executable). The executable is self-contained, so no .NET installation is needed, and it runs from a USB stick or a network share. It unpacks its display libraries (about 8 MB) into the temp folder of the user; for the smallest footprint on the system, use the console edition.
+64-bit Windows 10, Windows 11, Windows Server 2016 and later (x64 executable) or 32-bit Windows 10 (x86 executable). On servers without a desktop (Server Core), use the console edition. The executable is self-contained, so no .NET installation is needed, and it runs from a USB stick or a network share. It unpacks its display libraries (about 8 MB) into the temp folder of the user; for the smallest footprint on the system, use the console edition.
 
 ## Related projects
 
